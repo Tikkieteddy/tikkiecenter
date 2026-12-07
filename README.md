@@ -1,59 +1,47 @@
-# tikkiecenter
+# Tikkie Center
 
-Tikkie Project Operation Center is an internal request and task tracking web app for submitting work requests, tracking progress, sending email updates, and reviewing reports.
+เว็บแม่รวมโปรเจกต์ของติ๊ก ภายใต้ ttdLab พร้อมระบบคำขอเดิมใต้ `/requestment/`
 
-© 2026 TikkieTeddie Lab | V.1.0.0
+## ส่งมอบให้ Claude Code
 
-## Scope
+เริ่มที่ [CLAUDE.md](CLAUDE.md) และ [ชุดส่งมอบ](docs/handoff/START-HERE.md)
+มีภาพรวมระบบ code map, สถานะ mock/จริง, วิธีรัน/deploy, known issues และ prompt รับช่วงต่อ
 
-- Phase 1 uses email notification only.
-- n8n is prepared for a later phase but not implemented.
-- LINE OA is prepared for a later phase but not implemented.
-- Mock data is used first.
-- PostgreSQL / Supabase-ready schema is in `database/schema.sql`.
+## รันในเครื่อง
 
-## Tech Stack
-
-- Next.js
-- TypeScript
-- Tailwind CSS
-- shadcn/ui-style local components
-- Recharts
-- SMTP / SendGrid / Resend-compatible email placeholder
-
-## Main Routes
-
-- `/login`
-- `/dashboard`
-- `/requests/new`
-- `/my-requests`
-- `/requests`
-- `/requests/TK-2026-0005`
-- `/requests/TK-2026-0005/update`
-- `/reports`
-- `/users`
-- `/notifications`
-- `/settings`
-
-## Development
-
-```bash
-npm install
+```powershell
+npm ci
 npm run dev
 ```
 
-Open `http://127.0.0.1:3000/login`.
+เปิด http://127.0.0.1:3000/home
+ระบบคำขอ: http://127.0.0.1:3000/requestment/login
 
-## Build
+## ตรวจงาน
 
-```bash
+```powershell
 npm run lint
 npm run build
 ```
 
-## Connection Points
+`npm test` เรียก build เท่านั้น ยังไม่มี automated unit/E2E suite
 
-- Replace mock arrays in `src/lib/operation/mock-data.ts` with database queries.
-- Use `database/schema.sql` for Supabase or PostgreSQL.
-- Connect SMTP, SendGrid, or Resend inside `sendTaskEmail()` in `src/lib/operation/email.ts`.
-- Keep SDK clients lazily initialized inside functions so builds do not require runtime secrets.
+## เส้นทางหลัก
+
+- `/home`: เลือก Personal / Business
+- `/home/personal`: Archive, TaskHub, EV Power, ข้อมูลการรับบริจาค, ไทยช่วยไทย
+- `/home/business`: ระบบคำขอ และ Requirement & Acceptance
+- `/project-map.html`: เปิดจากปุ่ม project map ฝั่งซ้ายของ Personal
+- `/donation-information.html`: รายงาน HTML ที่ผู้ใช้ส่ง
+- `/requestment/*`: Dashboard, Login, Requests, My Requests, Timeline, Reports, Notifications, Users, Settings
+- URL request-center เก่ามี permanent redirects ตาม next.config.ts
+
+## สถานะระบบ
+
+Hub และ static HTML เปิดใช้งานได้ ระบบคำขอยังอ่าน mock arrays และ submit/update เป็นการจำลอง
+Timeline persist เฉพาะ browser ผ่าน localStorage key `timeline_projects`
+Login เป็น client-side mock ไม่ใช่ server authentication; email ยังเป็น template/stub ไม่ได้ส่งจริง
+SQL ใน database/schema.sql เป็นฐานสำหรับ PostgreSQL/Supabase ยังไม่เชื่อม runtime
+Phase 1 เป็น email-only ไม่เพิ่ม n8n หรือ LINE OA จนกว่าจะมีคำสั่งใหม่
+
+อ่าน [Architecture](docs/handoff/ARCHITECTURE.md), [Operations](docs/handoff/OPERATIONS.md) และ [Backlog](docs/handoff/BACKLOG.md) ก่อนรับช่วงพัฒนาต่อ

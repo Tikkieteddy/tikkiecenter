@@ -1,5 +1,7 @@
 # Tikkie Project Operation Center
 
+> เอกสารเริ่มต้นเก่า: URL ด้านล่างเป็นเส้นทางก่อนย้าย namespace ปัจจุบันใช้ /requestment/ ทั้งระบบ อ่าน [ชุดส่งมอบล่าสุด](handoff/START-HERE.md) สำหรับสถานะ เส้นทาง และข้อจำกัด mock/email/auth
+
 Internal project request and task tracking system built with Next.js, TypeScript, Tailwind CSS, and shadcn/ui-style source components.
 
 ## Phase 1 Scope
