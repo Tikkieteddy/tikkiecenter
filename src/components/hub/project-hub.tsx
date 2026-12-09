@@ -1,15 +1,16 @@
 import Link from "next/link";
-import { Archive, ArrowLeft, ArrowRight, ArrowUpRight, BatteryCharging, BriefcaseBusiness, Calculator, ClipboardList, FolderTree, HeartHandshake, ListChecks, Sparkles, UserRound } from "lucide-react";
+import { Archive, ArrowLeft, ArrowRight, ArrowUpRight, BatteryCharging, BriefcaseBusiness, Calculator, ClipboardList, FolderTree, GraduationCap, HeartHandshake, ListChecks, Sparkles, UserRound } from "lucide-react";
 import { BrandWordmark } from "@/components/brand/brand-wordmark";
 import { VersionFooter } from "@/components/version-footer";
 import styles from "./project-hub.module.css";
 
-type Group = "personal" | "business";
-const groups = {
+export type Group = "personal" | "business" | "class";
+export const groups: Record<Group, { name: string; description: string; icon: typeof UserRound }> = {
   personal: { name: "Personal", description: "เครื่องมือและโปรเจกต์ส่วนตัว", icon: UserRound },
   business: { name: "Business", description: "ระบบจัดการงานและโปรเจกต์ธุรกิจ", icon: BriefcaseBusiness },
+  class: { name: "Class", description: "บทเรียน คอร์ส และสื่อการเรียนรู้", icon: GraduationCap },
 };
-const projects = [
+const projects: { group: Group; title: string; label: string; description: string; href: string; icon: typeof UserRound }[] = [
   { group: "personal", title: "ttdLab Archive", label: "Archive", description: "เข้าใช้งานเว็บ Archive ของ ttdLab", href: "https://archive.ttdlab.workers.dev/", icon: Archive },
   {
     group: "personal",
@@ -64,6 +65,7 @@ export function ProjectHub({ group }: { group?: Group }) {
             </div>
           ) : (
             <div className={styles.groupContent}>
+              {visibleProjects.length === 0 ? <p className={styles.empty}>ยังไม่มีโปรเจกต์ในกลุ่มนี้</p> : null}
               <ul className={styles.projects}>
                 {visibleProjects.map((project) => {
                   const Icon = project.icon;
