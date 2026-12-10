@@ -1,14 +1,14 @@
 # STATUS: tikkiecenter
-- สถานะ: รอผู้ใช้ตอบ
+- สถานะ: เสร็จแล้ว
 - อัปเดตล่าสุด: 2026-12-09 21:35 (เวลากรุงเทพ)
-- เวอร์ชัน: V.1.6.8+20261120.1 (live บน production ตรงกับ f5b7b6e)
+- เวอร์ชัน: V.1.7.0+20261209.1 (live บน production, commit 3fb050d)
 - ลิงก์: https://tikkiecenter.vercel.app / https://github.com/Tikkieteddy/tikkiecenter
 
 ## สิ่งที่ต้องทำต่อ
-- [ ] commit/push/deploy กลุ่ม Class (V.1.7.0) — แก้ในเครื่องแล้ว build ผ่าน รอผู้ใช้สั่ง
 - [ ] ใส่รายการโปรเจกต์ในกลุ่ม Class (ตอนนี้ 0 รายการ แสดงข้อความว่างไว้)
 - [ ] ตัดสินใจเรื่อง checkout เก่าที่ `C:\Users\TIKKIE\Documents\New project\tikkiecenter` (เนื้อหาเหมือนที่ commit แล้ว)
 - [ ] งานพัฒนาถัดไปตาม docs/handoff/BACKLOG.md (P0: auth จริง, DB, email จริง) รอคำสั่งผู้ใช้
+- [x] commit 3fb050d + deploy production (READY, alias tikkiecenter.vercel.app) ตรวจ /home/class 200 แล้ว
 - [x] เพิ่มกล่อง Class ที่ /home และหน้า /home/class (3 กล่องบน desktop, 2 คอลัมน์ ≤860px, 1 คอลัมน์บนมือถือ)
 - [x] ลบ worktree เก่า `.tikkiecenter-project-timeline` แล้ว (ไม่มีงานค้าง, d5baa15 อยู่ใน master)
 - [x] fast-forward เป็น f5b7b6e และ commit เอกสาร handoff + CLAUDE.md ที่รวมกฎ STATUS.md แล้ว
@@ -24,6 +24,7 @@
 - vercel.json ใช้ `npm install` ไม่ใช่ `npm ci`; footer ใน source ยังเป็น "TikkieTeddie Lab"
 
 ## บันทึกล่าสุด
+- 2026-12-09 deploy V.1.7.0 (กลุ่ม Class) ขึ้น production ผ่าน Vercel CLI สถานะ READY ตรวจ URL จริงแล้ว
 - 2026-12-09 เพิ่มกลุ่ม Class (กล่องที่ 3 + /home/class), bump 1.7.0, lint/build ผ่าน, ตรวจ desktop/mobile แล้ว ยังไม่ commit
 - 2026-12-07 ลบ worktree เก่า .tikkiecenter-project-timeline (ไม่มีงานค้าง) ทำให้ npm run lint ไม่ไปสแกน .next ของมันอีก
 - 2026-12-07 push 8123ead ขึ้น origin/master; Vercel สร้าง Preview (success) production ยังเป็น V.1.6.8+20261120.1
@@ -33,4 +34,3 @@
 - 2026-11-30 Claude สร้างไฟล์นี้อัตโนมัติ
 - 2026-11-20 fix(deps): resolve npm audit vulnerabilities (git)
 - 2026-11-11 Revise TaskHub description (git)
-- 2026-11-11 Add TaskHub to Personal projects (git)

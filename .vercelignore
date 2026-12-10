@@ -1,0 +1,6 @@
+ส่งมอบงานให้claude code
+.claude
+.agents
+dist
+*.log
+tsconfig.tsbuildinfo
