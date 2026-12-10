@@ -20,7 +20,10 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
-    return [{ source: "/ai-for-journalists", destination: "/class/ai-for-journalists.html" }];
+    return [
+      { source: "/ai-for-journalists", destination: "/class/ai-for-journalists.html" },
+      { source: "/ai-journalism-gg", destination: "/class/ai-journalism-gg.html" },
+    ];
   },
 };
 

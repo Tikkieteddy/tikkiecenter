@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Archive, ArrowLeft, ArrowRight, ArrowUpRight, BatteryCharging, BriefcaseBusiness, Calculator, ClipboardList, FolderTree, GraduationCap, HeartHandshake, Newspaper, ListChecks, Sparkles, UserRound } from "lucide-react";
+import { Archive, ArrowLeft, ArrowRight, ArrowUpRight, BatteryCharging, BriefcaseBusiness, Calculator, ClipboardList, FolderTree, GraduationCap, HeartHandshake, Newspaper, Presentation, ListChecks, Sparkles, UserRound } from "lucide-react";
 import { BrandWordmark } from "@/components/brand/brand-wordmark";
 import { VersionFooter } from "@/components/version-footer";
 import styles from "./project-hub.module.css";
@@ -26,6 +26,7 @@ const projects: { group: Group; title: string; label: string; description: strin
   { group: "personal", title: "ข้อมูลการรับบริจาค", label: "Donation Information", description: "ข้อมูลวิเคราะห์โรงพยาบาลห่างไกล ความยากจน และความเพียงพอของงบประมาณ", href: "/donation-information.html", icon: HeartHandshake },
   { group: "personal", title: "คำนวณไทยช่วยไทย 60/40", label: "Thai Help Calculator", description: "คำนวณส่วนที่รัฐช่วย ค่าใช้จ่ายของเรา และสิทธิคงเหลือวันนี้", href: "https://thai-help-calculator.vercel.app", icon: Calculator },
   { group: "class", title: "การใช้ AI กับงานข่าวออนไลน์", label: "AI for Online News", description: "สไลด์สอนการใช้ AI ในงานข่าวออนไลน์ ตั้งแต่เครื่องมือ การตรวจสอบ จริยธรรม และตัวอย่างการใช้งานจริง", href: "/ai-for-journalists", icon: Newspaper },
+  { group: "class", title: "AI Journalism 2026", label: "AI-Powered Newsroom", description: "สไลด์อินเทอร์แอคทีฟสำหรับ workshop ห้องข่าวยุค AI การตรวจสอบภาพและข้อมูล และการใช้ AI อย่างรับผิดชอบ", href: "/ai-journalism-gg", icon: Presentation },
 ];
 
 export function ProjectHub({ group }: { group?: Group }) {
