@@ -25,7 +25,7 @@ const projects: { group: Group; title: string; label: string; description: strin
   { group: "business", title: "Requirement & Acceptance Management System", label: "Model Web Mock", description: "จัดการบรีฟ มอบหมายงาน ติดตาม UAT และตรวจรับงาน", href: "https://model-web-mock.vercel.app/", icon: ListChecks },
   { group: "personal", title: "ข้อมูลการรับบริจาค", label: "Donation Information", description: "ข้อมูลวิเคราะห์โรงพยาบาลห่างไกล ความยากจน และความเพียงพอของงบประมาณ", href: "/donation-information.html", icon: HeartHandshake },
   { group: "personal", title: "คำนวณไทยช่วยไทย 60/40", label: "Thai Help Calculator", description: "คำนวณส่วนที่รัฐช่วย ค่าใช้จ่ายของเรา และสิทธิคงเหลือวันนี้", href: "https://thai-help-calculator.vercel.app", icon: Calculator },
-  { group: "class", title: "การใช้ AI กับงานข่าวออนไลน์", label: "AI for Online News", description: "สไลด์สอนการใช้ AI ในงานข่าวออนไลน์ ตั้งแต่เครื่องมือ การตรวจสอบ จริยธรรม และตัวอย่างการใช้งานจริง", href: "/class/ai-online-news.html", icon: Newspaper },
+  { group: "class", title: "การใช้ AI กับงานข่าวออนไลน์", label: "AI for Online News", description: "สไลด์สอนการใช้ AI ในงานข่าวออนไลน์ ตั้งแต่เครื่องมือ การตรวจสอบ จริยธรรม และตัวอย่างการใช้งานจริง", href: "/ai-for-journalists", icon: Newspaper },
 ];
 
 export function ProjectHub({ group }: { group?: Group }) {

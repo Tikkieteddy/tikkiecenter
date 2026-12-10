@@ -16,7 +16,11 @@ const nextConfig: NextConfig = {
       { source: "/settings", destination: "/requestment/settings", permanent: true },
       { source: "/timeline", destination: "/requestment/timeline", permanent: true },
       { source: "/users", destination: "/requestment/users", permanent: true },
+      { source: "/class/ai-online-news.html", destination: "/ai-for-journalists", permanent: true },
     ];
+  },
+  async rewrites() {
+    return [{ source: "/ai-for-journalists", destination: "/class/ai-for-journalists.html" }];
   },
 };
 
